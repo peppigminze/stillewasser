@@ -71,11 +71,14 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 @keyframes pip-lost { 0% { transform: scale(1.8); background: var(--vermilion); } }
 .light .num { font-family: var(--serif); font-size: 13px; margin-left: 4px; color: var(--paper-dim); }
 
+/* Runde Icon-Knöpfe im Stil der gemeinsamen peppigminze-Leiste (pm-kit.js) */
 .icon-btn {
-  width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line);
-  background: rgba(14,20,48,.7); color: var(--paper); font-size: 18px; display: grid; place-items: center;
-  transition: transform .12s, background .2s, opacity .2s;
+  width: 42px; height: 42px; border-radius: 999px; border: 1px solid var(--line);
+  background: rgba(14,20,48,.7); color: var(--muted); font-size: 18px; display: grid; place-items: center;
+  transition: transform .12s, background .2s, opacity .2s, color .2s, border-color .2s;
 }
+.icon-btn svg { width: 20px; height: 20px; display: block; }
+.icon-btn:hover:not(:disabled) { color: var(--gold); border-color: rgba(255, 210, 122, .45); background: rgba(255, 210, 122, .08); }
 .icon-btn:active { transform: scale(.92); }
 .icon-btn:disabled { opacity: .35; cursor: default; }
 

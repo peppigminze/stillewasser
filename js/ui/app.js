@@ -14,6 +14,7 @@ import { KEYS, loadJSON, saveJSON, remove, persistent } from './storage.js';
 import { sanitizeMeta, poolFor, defaultPool, isUnlocked, buy, applyRunEnd, markSeen, affordable, defaultMeta } from '../core/meta.js';
 import { drawCreature } from './render.js';
 import { suggestThrow } from '../core/ai.js';
+import { mountBar } from './pmbar.js';
 
 const esc = screens.esc;
 // features that are switched on milestone by milestone
@@ -1125,6 +1126,18 @@ export function createApp(content) {
   requestAnimationFrame(frame);
   $('app').classList.remove('booting');
   toTitle();
+
+  // Gemeinsame peppigminze-Leiste (Hub-Link, Ton, Anleitung, Einstellungen)
+  mountBar({
+    top: () => ui.stack[ui.stack.length - 1] || '',
+    settings: () => ui.meta.settings,
+    setSettings: (patch) => {
+      ui.meta = { ...ui.meta, settings: { ...ui.meta.settings, ...patch } };
+      saveMeta();
+      applySettings();
+    },
+    open: (name) => openScreen(name),
+  });
 
   return {
     debugWinPond,

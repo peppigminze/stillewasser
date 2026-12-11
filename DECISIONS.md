@@ -60,3 +60,11 @@ Format: Datum · Entscheidung · Begründung. Neueste unten.
 - **Kein Wurf auf den Mond, kein Wurf auf Schatten**, ein Stein pro Feld und Zug.
 - **Smoke-Tests mit Playwright** (global installiert) statt eigener Test-Abhängigkeiten; Skripte in `tools/`.
 - **`modulepreload`** für die wichtigsten Module gegen den Import-Wasserfall; ~69 KB gzip, keine externen Requests.
+
+## Nach V1 — gemeinsamer Auftritt auf peppigminze.com
+
+- **Gemeinsame peppigminze-Leiste** (`pm-kit.js` im Root, angebunden in `js/ui/pmbar.js`): Rück-Link zum Hub,
+  Ton, Anleitung und Einstellungen sehen in allen Spielen von peppigminze.com gleich aus (runde Icon-Knöpfe,
+  Farben pro Spiel). Sie erscheint auf dem Titel und in der Pause; im Teich bleibt sie aus.
+- **HUD-Knöpfe im selben Stil:** Tipp = Glühbirne, Menü = Pause-Symbol, Rückgängig = Pfeil – damit «?» überall
+  für die Anleitung steht.
