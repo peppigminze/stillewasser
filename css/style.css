@@ -129,7 +129,7 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .bar-actions .undo { height: 78px; width: 44px; font-size: 22px; }
 .end-btn {
   height: 78px; min-width: 96px; border: none; border-radius: var(--radius); padding: 0 12px;
-  background: linear-gradient(180deg, var(--vermilion-2), var(--vermilion)); color: #fff7ea;
+  background: linear-gradient(180deg, var(--vermilion-2), var(--vermilion)); color: var(--ink);
   font-family: var(--serif); font-size: 15px; font-weight: 600; letter-spacing: .02em;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
   box-shadow: 0 6px 24px rgba(226,69,43,.35); transition: transform .12s, filter .2s, box-shadow .2s;
@@ -189,7 +189,7 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .title-wrap { text-align: center; }
 .title-wrap .stamp { margin: 0 auto 18px; animation: none; }
 .game-title { font-family: var(--serif); font-size: clamp(42px, 11vw, 76px); letter-spacing: .08em; line-height: 1; text-shadow: 0 0 40px rgba(255,240,200,.25); }
-.tagline { color: var(--paper-dim); font-family: var(--serif); font-style: italic; margin: 12px 0 30px; font-size: 16px; }
+.tagline { color: var(--paper); font-family: var(--serif); font-style: italic; margin: 12px 0 30px; font-size: 16px; }
 .menu { display: flex; flex-direction: column; gap: 10px; width: min(100%, 320px); margin: 0 auto; }
 .btn {
   border: 1px solid var(--line); background: rgba(16,22,52,.85); color: var(--paper);
@@ -198,11 +198,11 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 }
 .btn:hover { border-color: rgba(255,210,122,.5); }
 .btn:active { transform: scale(.97); }
-.btn.primary { background: linear-gradient(180deg, var(--vermilion-2), var(--vermilion)); border-color: transparent; color: #fff7ea; font-weight: 600; box-shadow: 0 8px 28px rgba(226,69,43,.3); }
+.btn.primary { background: linear-gradient(180deg, var(--vermilion-2), var(--vermilion)); border-color: transparent; color: var(--ink); font-weight: 600; box-shadow: 0 8px 28px rgba(226,69,43,.3); }
 .btn.small { padding: 8px 12px; font-size: 14px; }
 .btn:disabled { opacity: .4; cursor: default; }
 .btn .meta { display: block; font-family: var(--sans); font-size: 11px; color: var(--muted); margin-top: 2px; letter-spacing: .04em; }
-.btn.primary .meta { color: rgba(255,247,234,.8); }
+.btn.primary .meta { color: rgba(7,10,24,.95); }
 .row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 .pearls { color: var(--gold); font-family: var(--serif); }
 .foot-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 22px; }
