@@ -1,5 +1,5 @@
 // Stille Wasser Service Worker – App-Shell offline. Same-Origin: Netzwerk zuerst, Cache als Rückfall.
-const CACHE = 'stillewasser-v1';
+const CACHE = 'stillewasser-v2';
 const ASSETS = [
   "./",
   "./css/style.css",
@@ -38,6 +38,8 @@ const ASSETS = [
   "./js/ui/screens.js",
   "./js/ui/storage.js",
   "./manifest.webmanifest",
+  "./pm-board.js",
+  "./pm-cloud.js",
   "./pm-kit.js"
 ];
 

@@ -51,6 +51,13 @@ export function createApp(content) {
     saveJSON(KEYS.meta, ui.meta);
   }
 
+  // Online-Bestenliste (pm-cloud.js + pm-board.js, peppigminze-Konto). Spielen geht ohne Konto.
+  const board = typeof window !== 'undefined' && window.PMBoard ? window.PMBoard.create({
+    app: 'stillewasser', lang: 'de', title: 'Bestenliste', color: '#ffd27a',
+    fields: [{ key: 'score', label: 'Punkte' }],
+    scores: () => ({ score: ui.meta.stats.bestScore }),
+  }) : null;
+
   function seen(kind, ids) {
     const next = markSeen(ui.meta, kind, ids);
     if (next !== ui.meta) {
@@ -679,6 +686,7 @@ export function createApp(content) {
     ui.summary = res;
     saveMeta();
     remove(KEYS.run);
+    if (board) board.submit();   // nur wenn angemeldet
   }
 
   function savedRun() {
@@ -929,6 +937,7 @@ export function createApp(content) {
       toTitle();
     },
     howto: () => openScreen('howto'),
+    board: () => { if (board) board.open(); },
     back: () => back(),
     resume: () => back(),
     toTitle: () => toTitle(),

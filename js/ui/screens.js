@@ -2,6 +2,9 @@
 
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+// Online-Bestenliste vorhanden? (pm-board.js; fehlt in Tests ohne Browser)
+const hasBoard = () => typeof window !== 'undefined' && !!window.PMBoard;
+
 export function profileBars(profile) {
   return profile
     .map((a) => `<i class="${a < 0 ? 'neg' : a === 0 ? 'zero' : ''}" style="height:${Math.min(20, 7 * Math.abs(a) + 3)}px"></i>`)
@@ -21,6 +24,7 @@ export function titleScreen({ canContinue, continueLabel, pearls, dailyDone, fea
       <div class="row">
         ${f('shrine') ? `<button class="btn small" data-act="shrine">Schrein <span class="pearls">◈ ${pearls}</span>${shrineBadge ? ' <span style="color:var(--vermilion-2)">●</span>' : ''}</button>` : ''}
         ${f('codex') ? '<button class="btn small" data-act="codex">Chronik</button>' : ''}
+        ${f('board') && hasBoard() ? '<button class="btn small" data-act="board">Bestenliste</button>' : ''}
         <button class="btn small" data-act="howto">Anleitung</button>
         ${f('settings') ? '<button class="btn small" data-act="settings" aria-label="Einstellungen">⚙</button>' : ''}
       </div>
@@ -83,6 +87,7 @@ export function runEndScreen({ won, stats, pearls, newPhase, score, best, daily,
     ${newPhase ? `<p style="text-align:center;color:var(--gold)">Neue Mondphase freigeschaltet: ${esc(newPhase)}</p>` : ''}
     ${unlockedText ? `<p style="text-align:center;color:var(--teal)">${esc(unlockedText)}</p>` : ''}
     <div class="menu"><button class="btn primary" data-act="newRun">Neuer Lauf</button>
+    ${hasBoard() ? '<button class="btn" data-act="board">Online-Bestenliste</button>' : ''}
     <button class="btn" data-act="toTitle">Zum Titel</button></div></div>`;
 }
 
