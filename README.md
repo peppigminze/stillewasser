@@ -5,8 +5,7 @@
 Ein rundenbasiertes Taktik-Roguelite für den Browser. Du greifst nie direkt an: Du wirfst Steine in einen
 nächtlichen Teich, und Schaden entsteht nur dort, wo sich ihre Wellen überlagern.
 
-**Spielen:** https://peppigminze.github.io/ueberaschungs_projekt/
-(GitHub Pages muss einmalig aktiviert sein, siehe unten.)
+**Spielen:** https://peppigminze.github.io/stillewasser/
 
 Läuft auf Handy (hoch- und querformat) und Desktop, mit Touch, Maus oder Tastatur. Keine Installation,
 keine externen Dateien, keine Anmeldung. Der Fortschritt wird im Browser gespeichert.
